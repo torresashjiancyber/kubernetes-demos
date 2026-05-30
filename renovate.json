@@ -1,0 +1,58 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:base"
+  ],
+  "description": "Automated dependency updates for kubernetes-demos",
+  "packageRules": [
+    {
+      "description": "Group all Venafi/cert-manager component updates",
+      "matchPackagePatterns": [
+        "cert-manager",
+        "venafi",
+        "firefly",
+        "trust-manager",
+        "approver-policy"
+      ],
+      "groupName": "venafi-components"
+    },
+    {
+      "description": "Group Istio-related updates",
+      "matchPackagePatterns": [
+        "istio"
+      ],
+      "groupName": "istio-components"
+    }
+  ],
+  "regexManagers": [
+    {
+      "description": "Update component versions in shell scripts",
+      "fileMatch": [
+        "(^|/)component-versions\\.sh$",
+        "(^|/)versions\\.sh$"
+      ],
+      "matchStrings": [
+        "export\\s+(?<depName>[A-Z_]+)=(?<currentValue>v[0-9.]+)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "description": "Update Helm chart versions in install commands",
+      "fileMatch": [
+        "\\.sh$"
+      ],
+      "matchStrings": [
+        "helm\\s+install.*?--version\\s+(?<currentValue>[0-9.]+)"
+      ],
+      "datasourceTemplate": "helm"
+    }
+  ],
+  "schedule": [
+    "every weekend"
+  ],
+  "labels": [
+    "dependencies",
+    "automated"
+  ]
+}

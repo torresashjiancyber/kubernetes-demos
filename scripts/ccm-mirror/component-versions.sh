@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# DEPRECATED: This file may contain versions that drift from the canonical source.
+# For the latest component versions, refer to: main/env/component-versions.sh
+#
 # Versions based on `venctl components kubernetes manifest print-versions`
 export APPROVER_POLICY_ENTERPRISE=v0.21.0
 export AWS_PRIVATECA_ISSUER=v1.6.0

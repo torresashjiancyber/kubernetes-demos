@@ -96,8 +96,10 @@ kubectl -n mesh-apps apply -f https://raw.githubusercontent.com/sitaramkm/micros
 
 # Install Istio observability addons
 echo "[install-istio] Deploying observability tools..."
+# Pinned to commit SHA to avoid using EOL branch with known CVEs
+ISTIO_ADDONS_COMMIT="a54429a603bca459b4329adc226f247cac0b8fc4"  # release-1.24
 for addon in kiali prometheus grafana; do
-  kubectl apply -f "https://raw.githubusercontent.com/istio/istio/refs/heads/release-1.24/samples/addons/${addon}.yaml"
+  kubectl apply -f "https://raw.githubusercontent.com/istio/istio/${ISTIO_ADDONS_COMMIT}/samples/addons/${addon}.yaml"
 done
 
 # Wait for important deployments

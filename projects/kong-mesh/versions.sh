@@ -1,4 +1,7 @@
-# Versions based on output of 
+# DEPRECATED: This file contains outdated versions and may drift from the canonical source.
+# For the latest component versions, refer to: main/env/component-versions.sh
+#
+# Versions based on output of
 # venctl components kubernetes manifest print-versions
 export approver-policy-enterprise :="v0.20.0"
 export aws-privateca-issuer :="v1.4.1"

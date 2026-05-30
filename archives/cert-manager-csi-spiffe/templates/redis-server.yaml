@@ -69,7 +69,7 @@ spec:
       serviceAccountName: spiffe-redis-sa
       containers:
       - name: redis
-        image: redis:alpine
+        image: redis@sha256:5537c97815045421d01e97b82940bd2a61efaaf9dee820cd6d3ecd75c9ee763b  # alpine
         command:
           - redis-server
           - "/redis-server/redis.conf"    

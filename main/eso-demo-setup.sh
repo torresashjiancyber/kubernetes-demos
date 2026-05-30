@@ -4,6 +4,7 @@ helm install external-secrets \
 	 external-secrets/external-secrets \
 	 -n external-secrets \
 	 --create-namespace \
+	 --version 2.5.0 \
 	 --set installCRDs=true \
      --wait 
 
