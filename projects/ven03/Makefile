@@ -84,7 +84,7 @@ cert-manager-install:
 		cert-manager jetstack/cert-manager \
 		--namespace ${VEN_NAMESPACE} \
 		--create-namespace \
-		--version v1.14.5 \
+		--version v1.19.2 \
 		--set installCRDs=true
 
 install:

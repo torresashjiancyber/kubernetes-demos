@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Vault and plugin config
-export VAULT_VERSION="1.20.0"
+export VAULT_VERSION="1.20.4"
 export VAULT_PLUGIN_NAME="venafi-pki-backend"
 export VAULT_PLUGIN_VERSION="v0.14.0"  # adjust as needed
 export VAULT_PLUGIN_SHA_FILE=".plugin-sha"

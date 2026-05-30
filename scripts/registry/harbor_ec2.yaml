@@ -144,7 +144,7 @@ Resources:
           CM_ZONE="${CMZone}"
 
           # ===== Local vars (reference with ${!VAR} below) =====
-          HARBOR_VER="v2.13.2"
+          HARBOR_VER="v2.14.2"
           VCERT_VER="5.11.1"
           INSTALL_DIR="/opt/harbor"
           DATA_DIR="/data"

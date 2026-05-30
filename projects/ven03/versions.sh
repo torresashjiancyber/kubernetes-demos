@@ -2,7 +2,7 @@
 # venctl components kubernetes manifest print-versions
 export approver-policy-enterprise :="v0.16.0"
 export aws-privateca-issuer :="v1.2.7"
-export cert-manager :="v1.14.5"
+export cert-manager :="v1.19.2"
 export cert-manager-approver-policy :="v0.14.0"
 export cert-manager-csi-driver :="v0.8.0"
 export firefly :="v1.3.4"

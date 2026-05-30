@@ -94,7 +94,7 @@ generate-venafi-manifests:
 	@venctl components kubernetes manifest generate \
 		--namespace venafi \
 		--cert-manager \
-		--cert-manager-version v1.14.5 \
+		--cert-manager-version v1.19.2 \
 		--approver-policy-enterprise \
 		--approver-policy-enterprise-version v0.16.0 \
 		--venafi-enhanced-issuer \

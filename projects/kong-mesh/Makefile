@@ -127,7 +127,7 @@ setup-kyverno: install-kyverno wait-for-kyverno create-kyverno-policy
 setup-kong-mesh: install-kong-mesh wait-for-kong-mesh setup-traffic-permissons configure-kong-with-firefly create-sample-app wait-for-sample-app
 
 install-kyverno:
-	@kubectl create -f https://github.com/kyverno/kyverno/releases/download/v1.11.1/install.yaml
+	@kubectl create -f https://github.com/kyverno/kyverno/releases/download/v1.13.4/install.yaml
 
 wait-for-kyverno:
 	@kubectl wait -n kyverno \
@@ -194,7 +194,7 @@ _remove-kyverno-policy:
 	@kubectl delete -f templates/kyverno/cluster-policy.yaml || true
 
 uninstall-kyverno: _remove-kyverno-policy
-	@kubectl delete -f https://github.com/kyverno/kyverno/releases/download/v1.11.1/install.yaml || true
+	@kubectl delete -f https://github.com/kyverno/kyverno/releases/download/v1.13.4/install.yaml || true
 
 _remove-sample-certs:
 	@kubectl delete -f samples/sample-firefly-certificates.yaml || true
