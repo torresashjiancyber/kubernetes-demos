@@ -24,7 +24,10 @@ export DST_PASSWORD="${DST_PASSWORD:-REPLACE_WITH_DESTINATION_REG_PASSWORD}"
 
 # --- Behavior ---
 export MODE="${MODE:-mirror}"                               # mirror | download | upload
-export INSECURE="${INSECURE:-0}"                            # 1 = skip TLS verify (test only)
+# WARNING: INSECURE=1 disables TLS certificate verification which creates security vulnerabilities
+# Only use in isolated test environments - NEVER in production or with untrusted networks
+# Setting this to 1 exposes you to man-in-the-middle attacks and compromised artifacts
+export INSECURE="${INSECURE:-0}"                            # 1 = skip TLS verify (DANGEROUS - test only)
 export WORKDIR="${WORKDIR:-$HOME/tmp/cyberark-cm-mirror1}"        # for download/upload tarballs
 export SOURCE_LIST="${SOURCE_LIST:-./charts.txt}"           # the list with ${VARS}
 

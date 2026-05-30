@@ -5,16 +5,34 @@ source ./env-vars.sh
 mkdir -p $VAULT_DIR $PLUGIN_DIR
 
 echo "📥 Downloading Vault for macOS ARM..."
-curl -sLo vault.zip "https://releases.hashicorp.com/vault/${VAULT_VERSION}/vault_${VAULT_VERSION}_darwin_arm64.zip"
-unzip -o vault.zip > /dev/null
+VAULT_ZIP="vault_${VAULT_VERSION}_darwin_arm64.zip"
+VAULT_URL="https://releases.hashicorp.com/vault/${VAULT_VERSION}/${VAULT_ZIP}"
+VAULT_SHA_URL="https://releases.hashicorp.com/vault/${VAULT_VERSION}/vault_${VAULT_VERSION}_SHA256SUMS"
+
+curl -sLo "$VAULT_ZIP" "$VAULT_URL"
+curl -sLo vault_SHA256SUMS "$VAULT_SHA_URL"
+
+echo "🔐 Verifying Vault checksum..."
+if grep "${VAULT_ZIP}" vault_SHA256SUMS | shasum -a 256 -c -; then
+  echo "✅ Vault checksum verified"
+else
+  echo "❌ Vault checksum verification failed"
+  rm -f "$VAULT_ZIP" vault_SHA256SUMS
+  exit 1
+fi
+rm vault_SHA256SUMS
+
+unzip -o "$VAULT_ZIP" > /dev/null
 chmod +x vault
-rm vault.zip
+rm "$VAULT_ZIP"
 
 echo "📥 Downloading Cyberark Certificate Manager Vault plugin ZIP..."
 PLUGIN_ZIP="${VAULT_PLUGIN_NAME}_${VAULT_PLUGIN_VERSION}_darwin_arm.zip"
 PLUGIN_URL="https://github.com/Venafi/vault-pki-backend-venafi/releases/download/${VAULT_PLUGIN_VERSION}/${PLUGIN_ZIP}"
 
 curl -sLo "$PLUGIN_ZIP" "$PLUGIN_URL"
+
+echo "🔐 Note: Plugin checksum should be verified against published SHA256SUMS if available"
 unzip -o "$PLUGIN_ZIP" -d temp_plugin > /dev/null
 rm "$PLUGIN_ZIP"
 

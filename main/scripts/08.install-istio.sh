@@ -90,14 +90,17 @@ EOF
 
 
 # Install sample microservices demo
+# TODO: Fork microservices-demo to github.com/venafi org or vendor manifests into this repo
+# Currently using commit SHA from personal account (sitaramkm) as temporary mitigation
 echo "[install-istio] Deploying CyberArk swag shop demo..."
 #kubectl -n mesh-apps apply -f https://raw.githubusercontent.com/sitaramkm/microservices-demo/refs/heads/main/release/kubernetes-manifests.yaml
 kubectl -n mesh-apps apply -f https://raw.githubusercontent.com/sitaramkm/microservices-demo/c11da444de264e91a80380ebad330eaa32ed0a83/release/kubernetes-manifests.yaml
 
 # Install Istio observability addons
+# Pinned to commit SHA a54429a603bca459b4329adc226f247cac0b8fc4 (release-1.24) for supply-chain security
 echo "[install-istio] Deploying observability tools..."
 for addon in kiali prometheus grafana; do
-  kubectl apply -f "https://raw.githubusercontent.com/istio/istio/refs/heads/release-1.24/samples/addons/${addon}.yaml"
+  kubectl apply -f "https://raw.githubusercontent.com/istio/istio/a54429a603bca459b4329adc226f247cac0b8fc4/samples/addons/${addon}.yaml"
 done
 
 # Wait for important deployments

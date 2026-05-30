@@ -32,11 +32,14 @@ fi
 need(){ command -v "$1" >/dev/null 2>&1 || { echo "Missing '$1'"; exit 2; }; }
 need helm; need skopeo
 
-# TLS flags 
+# TLS flags
 HELM_INSECURE_FLAGS=""
 SKOPEO_SRC_TLS="--src-tls-verify=true"
 SKOPEO_DST_TLS="--dest-tls-verify=true"
 if [ "${INSECURE:-0}" = "1" ]; then
+  echo "WARNING: INSECURE=1 detected - TLS certificate verification is DISABLED" >&2
+  echo "This creates serious security vulnerabilities and should ONLY be used in isolated test environments" >&2
+  echo "NEVER use this setting in production or with untrusted networks" >&2
   HELM_INSECURE_FLAGS="--insecure"
   SKOPEO_SRC_TLS="--src-tls-verify=false"
   SKOPEO_DST_TLS="--dest-tls-verify=false"

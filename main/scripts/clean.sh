@@ -35,6 +35,8 @@ for addon in kiali prometheus grafana; do
 done
 
 # remove sample microservices demo
+# TODO: Fork microservices-demo to github.com/venafi org or vendor manifests into this repo
+# Currently using commit SHA from personal account (sitaramkm) as temporary mitigation
 echo "[clean] removing CyberArk swag shop demo...:"
 #kubectl -n mesh-apps delete -f https://raw.githubusercontent.com/sitaramkm/microservices-demo/refs/heads/main/release/kubernetes-manifests.yaml || true
 kubectl -n mesh-apps delete -f https://raw.githubusercontent.com/sitaramkm/microservices-demo/c11da444de264e91a80380ebad330eaa32ed0a83/release/kubernetes-manifests.yaml || true

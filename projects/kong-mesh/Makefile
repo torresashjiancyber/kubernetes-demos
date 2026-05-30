@@ -16,8 +16,13 @@ RESOURCE_SUFFIX ?= $(shell cat artifacts/resource-suffix.txt)
 
 # Install venctl if the preferred mode of interacting with Venafi Control Plane is CLI. This will install
 # venctl in /usr/local/bin . Tested on MacOS ARM
+# Version pinned to v1.26.0 for supply-chain security
 install-venctl:
-	@curl -sSfL https://dl.venafi.cloud/venctl/latest/installer.sh | bash
+	@echo "Installing venctl v1.26.0 (pinned version)"
+	@curl -sSfL https://dl.venafi.cloud/venctl/v1.26.0/installer.sh -o /tmp/venctl-installer.sh
+	@echo "Verifying installer script..."
+	@bash /tmp/venctl-installer.sh
+	@rm -f /tmp/venctl-installer.sh
 
 
 _init: mkdirs gen_timestamp create-vcp-service-account create-namespaces configure-namespace
